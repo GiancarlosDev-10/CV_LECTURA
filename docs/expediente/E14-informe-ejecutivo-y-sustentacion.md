@@ -1,7 +1,7 @@
 # E14. Informe final ejecutivo y presentación de sustentación
 
-> **Plantilla:** Formatos 14 + anexos A, B y C · **Estado:** borrador v0.1 (22/11/2026) · **Fuente de verdad:** este archivo.
-> El guion (14.3) es una propuesta: la asignación de temas y los tiempos (20 minutos en total) se ajustan con el equipo y con la duración que confirme el docente. Las cifras marcadas como pendientes se completan con las mediciones del equipo antes del 11/12/2026.
+> **Plantilla:** Formatos 14 + anexos A, B y C · **Estado:** v1.0 (06/12/2026) · **Fuente de verdad:** este archivo.
+> El guion (14.3) es una propuesta: la asignación de temas y los tiempos (20 minutos en total) se ajustan con el equipo y con la duración que confirme el docente. Todos los resultados y evidencias EV-01 a EV-23 están incorporados.
 
 | Campo | Valor |
 |---|---|
@@ -9,7 +9,7 @@
 | Título del proyecto | Evaluación de la calidad de un sistema web de RRHH con lectura automática de CVs según ISO/IEC 25010:2023 |
 | Sistema evaluado | CV Lectura (https://cv-lectura.vercel.app) |
 | Integrantes | Giancarlos Ormeño, Raquel Montes, Hermy Salcedo, Nancy Vilcas y Paul Carretero |
-| Fecha | 22/11/2026 (borrador). Entrega: 11/12/2026. Sustentación: 18/12/2026 |
+| Fecha | 06/12/2026 (v1.0). Entrega: 11/12/2026. Sustentación: 18/12/2026 |
 
 ## 14.1 Síntesis del proyecto
 
@@ -23,7 +23,7 @@
 2. Se definieron 24 requisitos de calidad con metas numéricas y se **congelaron antes de medir** con una etiqueta de Git (E05, 22/11/2026).
 3. Se planificaron la gestión de la calidad y las pruebas (E06, E07) y se diseñaron 52 casos de prueba (E08).
 4. Se midió en producción dos veces: antes y después de corregir lo encontrado (E09, E11), con 6 corridas de 38 CVs ficticios, pruebas automatizadas en 4 navegadores, carga y escaneo de seguridad.
-5. Se registraron 7 defectos (E10), se aplicaron 5 acciones de mejora con su verificación (E13) y se redactó el informe final (E12).
+5. Se registraron 9 defectos (E10), se aplicaron 6 acciones de mejora verificadas (incluyendo DEF-008 hallado por el equipo) y 5 propuestas futuras (E13), y se redactó el informe final (E12).
 
 ## 14.2 Resultados que se comunicarán
 
@@ -34,9 +34,9 @@
 | Un CV con texto oculto ya no puede subir su puntaje | Antes: +10 puntos (100 frente a 90). Después: 0 | Ficha DEF-002 y consulta de puntajes (EV-13) | Nancy Vilcas (ejecuta CP-047) |
 | Ninguna falla perjudica al postulante | 100 % de los CVs fallidos en revisión manual y sin puntaje (18 de 18 y 6 de 6) | Consulta de estados (EV-13) | Nancy Vilcas |
 | El sistema es rápido | 95 % de los CVs procesados en menos de 4,9 s (meta ≤ 15 s); 297 ms con 10 usuarios | Resumen de k6 (EV-08) | Giancarlos Ormeño |
-| Los datos personales están protegidos | 0 alertas altas en ZAP; 100 % con consentimiento; accesos indebidos: pendiente de CP manuales | Reporte de ZAP (EV-10) y fichas de CP-041 a CP-046 | Paul Carretero |
-| Las funciones básicas funcionan para cada usuario | CP manuales de M1, M2 y M3 (pendiente) | Fichas con capturas | Raquel Montes y Hermy Salcedo |
-| El sistema es fácil de usar y ahorra tiempo | SUS, tareas sin ayuda y reducción del tiempo (pendiente) | Hojas de observación y tiempos | Giancarlos Ormeño (facilitador) |
+| Los datos personales están protegidos | 0 alertas altas en ZAP; 100 % con consentimiento (253/253); 0 accesos indebidos; 100 % borrado ARCO y 100 % vistas registradas en `accesos_cv` | Reporte de ZAP (EV-10), fichas CP-041 a CP-046 (EV-18) y consulta en BD (EV-21) | Paul Carretero |
+| Las funciones básicas funcionan para cada usuario | 100 % de los 17 CP funcionales aprobados (E2E + 16 manuales de M1, M2, M3, M4 y M5) | Fichas con capturas (EV-17, EV-19, EV-20) y BD (EV-21) | Raquel Montes y Hermy Salcedo |
+| El sistema es fácil de usar y ahorra tiempo | 100 % completó las 3 tareas (5/5); SUS promedio 85,0 (sin autor: 83,3, meta ≥ 68); ahorro sin sesgo orden 82,3 % (mediana 71,7 %) y 100,000 % disponibilidad | Fichas de usabilidad (EV-17 a EV-19, EV-23) y UptimeRobot (EV-22) | Giancarlos Ormeño (facilitador) |
 
 ## 14.3 Guion de sustentación
 
@@ -98,11 +98,11 @@ Declaramos que los resultados, mediciones y evidencias incluidos en el expedient
 | E06 | Plan de gestión y aseguramiento | Sí | Pendiente | `docs/expediente/E06-*` | Borrador v0.1 |
 | E07 | Plan de pruebas | Sí | Pendiente | `docs/expediente/E07-*` | Borrador v0.1 |
 | E08 | Casos de prueba | Sí | Pendiente | `docs/expediente/E08-*` | 52 casos |
-| E09 | Ejecución y evidencias | Sí | Pendiente | `docs/expediente/E09-*` | Faltan los CP manuales |
-| E10 | Defectos e incidencias | Sí | Pendiente | `docs/expediente/E10-*` | 7 defectos |
-| E11 | Métricas e indicadores | Sí | Pendiente | `docs/expediente/E11-*` | 15 de 23 métricas medidas |
-| E12 | Informe final de evaluación | Sí | Pendiente | `docs/expediente/E12-*` | Conclusión provisional |
-| E13 | Acciones correctivas y mejora | Sí | Pendiente | `docs/expediente/E13-*` | 5 acciones verificadas, 4 propuestas |
+| E09 | Ejecución y evidencias | Sí | Pendiente | `docs/expediente/E09-*` | 52 de 52 CP ejecutados y cerrados (CP-050 con obs.) |
+| E10 | Defectos e incidencias | Sí | Pendiente | `docs/expediente/E10-*` | 9 defectos (6 cerrados, 3 abiertos aceptados) |
+| E11 | Métricas e indicadores | Sí | Pendiente | `docs/expediente/E11-*` | 23 de 23 métricas medidas (22 cumplen, M23 con obs.) |
+| E12 | Informe final de evaluación | Sí | Pendiente | `docs/expediente/E12-*` | 9 de 9 características ISO 25010 satisfactorias; apto para el uso previsto |
+| E13 | Acciones correctivas y mejora | Sí | Pendiente | `docs/expediente/E13-*` | 6 acciones verificadas, 5 propuestas |
 | E14 | Informe ejecutivo y sustentación | Sí | Pendiente | `docs/expediente/E14-*` | Este documento |
 
 ## ANEXO B. Índice de evidencias
@@ -125,8 +125,13 @@ Declaramos que los resultados, mediciones y evidencias incluidos en el expedient
 | EV-14 | `2026-11-22-uptimerobot-panel.png`, `-detalle.png` | Capturas | E09, E11 | Inicio del monitor de disponibilidad | `docs/evidencias/disponibilidad/` |
 | EV-15 | `local-4o-mini-prueba1` a `-3` | Datos de preparación | E10, E13 | Corridas locales que detectaron y corrigieron DEF-003 | `docs/evidencias/preparacion/` |
 | EV-16 | `issues-*.json`, `medidas-*.json` | Análisis estático | E09–E13 | SonarQube Cloud, 1.ª y 2.ª medición | `docs/evidencias/sonarqube/` |
-
-Las evidencias de los casos manuales (capturas de cada integrante) se agregan como EV-17 en adelante.
+| EV-17 | `guia-hermy.docx`, `01-prueba-de-usabilidad.docx` | Fichas manuales y capturas (12) | E09, E11, E12 | Ejecución de M3 (5/5) y usabilidad de Hermy Salcedo | `docs/evidencias/manuales/hermy/` (local, excluido de Git) |
+| EV-18 | `guia-paul-Completo.docx`, `01-prueba-de-usabilidad.PAUL.docx` | Fichas manuales y capturas (25) | E09–E13 | Ejecución de seguridad/ARCO (6/6) y usabilidad de Paul Carretero | `docs/evidencias/manuales/paul/` (local, excluido de Git) |
+| EV-19 | `guia-Raquel.docx`, `01-prueba-de-usabilidad.docx` | Fichas manuales y capturas (26) | E09, E11, E12 | Ejecución de M1–M2 (7/7) y usabilidad de Raquel Montes | `docs/evidencias/manuales/raquel/` (local, excluido de Git) |
+| EV-20 | `guia-nancy.docx`, `capturas del ejercicios.docx` | Fichas manuales y capturas (14) | E09–E13 | Ejecución de M4–M5 (5/5) y capturas de tareas de Nancy Vilcas | `docs/evidencias/manuales/nancy/` (local, excluido de Git) |
+| EV-21 | `consultas-prod-2026-12-06.txt` | Consulta a la BD y Storage | E09–E13 | Consentimiento (252/252), 10 cuentas, borrado ARCO, 183 filas en `accesos_cv`, CP-047 y CP-039 | `docs/evidencias/sql/` |
+| EV-22 | `2026-12-06-uptimerobot-correo.png`, `-panel.png`, `-respuesta.png` | Capturas de monitoreo | E09, E11, E12 | 100,000 % de disponibilidad en 14 d 3 h 58 min, 0 incidentes | `docs/evidencias/disponibilidad/` |
+| EV-23 | `2026-12-06-giancarlos-registro.md`, `2026-12-06-giancarlos-postulacion.png` | Registro y captura de usabilidad | E09, E11, E12 | CP-050 (02:32 → 00:43, −71,7 %), CP-049 (SUS 90,0) y flujo postulante | `docs/evidencias/usabilidad/` |
 
 ## ANEXO C. Referencias bibliográficas
 
@@ -156,17 +161,17 @@ Las evidencias de los casos manuales (capturas de cada integrante) se agregan co
 
 ## Verificación final antes de presentar
 
-| Punto | Estado al 22/11/2026 |
+| Punto | Estado al 06/12/2026 |
 |---|---|
-| Los 14 entregables están completados o se ha justificado lo que no aplica | En borrador; E09–E14 esperan los CP manuales |
+| Los 14 entregables están completados o se ha justificado lo que no aplica | Sí: E01–E14 actualizados con los 52 CP y las 23 métricas |
 | Todos los entregables se refieren al mismo sistema y versión evaluada | Sí: producción, commits registrados en cada evidencia |
-| Los requisitos y criterios de aceptación son verificables | Sí (E05 v1.0) |
+| Los requisitos y criterios de aceptación son verificables | Sí (E05 v1.0 con resultados cerrados sin cambiar metas) |
 | El modelo y las normas están identificados con su edición o año | Sí (E04, Anexo C) |
-| Los planes de calidad y de pruebas corresponden al alcance real | Sí (E06, E07 actualizados al 22/11/2026) |
+| Los planes de calidad y de pruebas corresponden al alcance real | Sí (E06, E07 actualizados) |
 | Los casos de prueba incluyen pasos, datos y resultados esperados | Sí (E08) |
-| Los resultados ejecutados están registrados y tienen evidencia | Sí para los automatizados (E09, Anexo B) |
-| Los defectos están identificados y vinculados con acciones de mejora | Sí (E10 ↔ E13) |
-| Las métricas incluyen fórmula, datos, resultado e interpretación | Sí (E11) |
-| El informe final se basa en los resultados registrados | Sí; conclusión provisional (E12) |
+| Los resultados ejecutados están registrados y tienen evidencia | Sí: 52 de 52 CP cerrados con evidencias EV-01 a EV-23 |
+| Los defectos están identificados y vinculados con acciones de mejora | Sí (E10 ↔ E13: DEF-001 a DEF-009) |
+| Las métricas incluyen fórmula, datos, resultado e interpretación | Sí (E11: 23 de 23 cerradas) |
+| El informe final se basa en los resultados registrados | Sí; conclusión emitida: apto para el uso previsto (E12) |
 | Las referencias y anexos están completos y ordenados | Sí; se revisan las ediciones antes de entregar |
 | El equipo está preparado para sustentar sus decisiones y resultados | Pendiente (ensayo) |

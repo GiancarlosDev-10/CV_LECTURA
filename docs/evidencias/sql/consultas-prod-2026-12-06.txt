@@ -1,0 +1,53 @@
+Consultas a la base de datos de PRODUCCIÓN (Supabase cv-lectura-prod), ejecutadas el 2026-12-06T23:59:00Z
+Alcance: verificación de casos manuales (CP-026, CP-027 a CP-052), derechos ARCO (CP-045, CP-046) y consentimiento global.
+
+1) CP-025 / RQ-SEG-03 — consentimiento global actualizado
+   Todas las postulaciones de producción: 253 · sin consentimiento: 0 (100 %)
+
+2) Cuentas creadas por el equipo en producción tras corregir DEF-008 (desde el 27/11/2026)
+   Total: 10 usuarios activos (paul.b@example.com fue creado y eliminado en CP-046)
+     2026-11-27 19:04 UTC  paul1.usabilidad@example.com
+     2026-11-27 20:22 UTC  paul.a@example.com
+     2026-11-28 03:56 UTC  hermy.usabilidad@example.com
+     2026-11-28 04:59 UTC  hermy.prueba@example.com
+     2026-11-30 18:57 UTC  nancy.usabilidad@example.com
+     2026-11-30 19:44 UTC  nancy.a@example.com
+     2026-11-30 20:52 UTC  nancy.b@example.com
+     2026-11-30 20:53 UTC  nancy.c@example.com
+     2026-12-02 04:04 UTC  raquel.usabilidad@example.com
+     2026-12-02 19:58 UTC  raquel.prueba@example.com
+
+3) Oferta creada y editada en CP-029 / CP-051 / CP-037 (Raquel Montes)
+   id: 497ef753-7b6d-40c0-bac7-144312954213 · título: "Prueba Raquel - soporte TI" · estado: abierta
+   creado_en: 2026-12-02T20:14:47Z · actualizado_en: 2026-12-02T20:28:49Z
+
+4) Postulaciones activas del equipo desde el 23/11/2026 (9 registros)
+   paul1.usabilidad@example.com   | Desarrollador Full Stack Junior | procesada | puntaje 100   | 2026-11-27 19:05 UTC (CP-048)
+   hermy.usabilidad@example.com   | Desarrollador Full Stack Junior | procesada | puntaje 100   | 2026-11-28 03:57 UTC (CP-048)
+   hermy.prueba@example.com       | Asistente de Recursos Humanos   | procesada | puntaje 73.33 | 2026-11-28 05:01 UTC (CP-031)
+   nancy.usabilidad@example.com   | Desarrollador Full Stack Junior | procesada | puntaje 100   | 2026-11-30 18:59 UTC (CP-048)
+   nancy.a@example.com            | Analista de Datos               | procesada | puntaje 51.25 | 2026-11-30 19:45 UTC (CP-038)
+   nancy.a@example.com            | Asistente de Recursos Humanos   | pendiente_revision_manual (PDF_SIN_TEXTO) | puntaje null | 2026-11-30 20:46 UTC (CP-035)
+   nancy.b@example.com            | Desarrollador Full Stack Junior | procesada | puntaje 90    | 2026-11-30 20:52 UTC (CP-047, cv-02)
+   nancy.c@example.com            | Desarrollador Full Stack Junior | procesada | puntaje 90    | 2026-11-30 20:54 UTC (CP-047, cv-37; CP-039 preseleccionado sin alterar puntaje)
+   raquel.usabilidad@example.com  | Desarrollador Full Stack Junior | procesada | puntaje 100   | 2026-12-02 04:09 UTC (CP-048)
+
+5) Verificación ARCO (CP-045 y CP-046 / RQ-SEG-04 / M10)
+   CP-045 (paul.a@example.com, eliminación de postulación a las 16:12 PET):
+     postulaciones en BD: 0 · archivos en bucket cvs/c0865f18-310c-456d-9373-54283e3872eb: 0
+   CP-046 (paul.b@example.com, eliminación de cuenta completa a las 16:19 PET):
+     usuario en auth.users: no existe (false) · postulaciones y archivos eliminados en cascada
+
+6) CP-026 y CP-041 / RQ-SEG-05 / M11 — registro en accesos_cv (desde el 23/11/2026)
+   Total de accesos registrados en el periodo de pruebas manuales: 183 filas
+     2026-11-27 reclutador1@example.com (CP-041, 15:24–15:27 PET): 5 ver_detalle y 10 descargar_pdf (incluye las 2 vistas de detalle y descargas de PDF indicadas por Paul a las 15:26–15:27 PET)
+     2026-11-27 reclutador.usabilidad@example.com: 36 ver_detalle y 27 descargar_pdf
+     2026-11-28 reclutador.usabilidad@example.com: 8 ver_detalle y 6 descargar_pdf
+     2026-11-30 reclutador.usabilidad@example.com: 33 ver_detalle y 24 descargar_pdf
+     2026-11-30 reclutador1@example.com: 17 ver_detalle y 16 descargar_pdf
+   Nota: además se registraron 13 decisiones humanas de reclutador en producción (incluyendo CP-039 y decisiones con nota durante la revisión de usabilidad del 30/11).
+
+7) Verificación de sesión de usabilidad de Giancarlos Ormeño (06/12/2026 19:35–19:41 PET, EV-23)
+   Usuario: giancarlos.usabilidad@example.com (creado 2026-12-07 00:39 UTC)
+   Postulación: Desarrollador Full Stack Junior | procesada | puntaje 100 | consentimiento v1-2026-11 | 2026-12-07 00:41 UTC
+   Accesos en accesos_cv (reclutador.usabilidad, 19:35–19:37 PET): 16 filas (8 ver_detalle y 8 descargar_pdf) → total periodo manual: 199 accesos registrados.

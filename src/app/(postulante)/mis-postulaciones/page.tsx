@@ -1,7 +1,7 @@
 import { CheckCircle2, FileStack, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { RefrescoAutomatico } from "@/app/_componentes/RefrescoAutomatico";
-import { Tarjeta, TituloPagina, formatoFecha } from "@/app/_componentes/ui";
+import { EnlaceVolver, Tarjeta, TituloPagina, formatoFecha } from "@/app/_componentes/ui";
 import { EstadoVacio } from "@/app/_componentes/visual";
 import { requerirRol } from "@/app/_lib/sesion";
 import type { EstadoPostulacion } from "@/dominio/entidades/postulacion";
@@ -26,6 +26,7 @@ export default async function PaginaMisPostulaciones({ searchParams }: PageProps
   return (
     <>
       <RefrescoAutomatico activo={enCurso} />
+      <EnlaceVolver href="/ofertas" texto="Volver a ofertas" />
       <TituloPagina titulo="Mis postulaciones" subtitulo="El avance se actualiza solo mientras tu CV se procesa." />
       {enviada && (
         <p role="status" className="flex items-center gap-2 rounded-lg border border-exito/30 bg-exito/5 px-4 py-3 text-sm text-exito">
@@ -40,15 +41,15 @@ export default async function PaginaMisPostulaciones({ searchParams }: PageProps
           y postula con tu CV en PDF.
         </EstadoVacio>
       ) : (
-        <Tarjeta className="p-0">
+        <Tarjeta relleno="ninguno">
           <ul className="divide-y divide-borde">
             {lista.map((p) => {
               const oferta = Array.isArray(p.ofertas) ? p.ofertas[0] : p.ofertas;
               return (
-                <li key={p.id} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+                <li key={p.id} className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-slate-50/70">
                   <div className="grid gap-2">
                     <div>
-                      <Link href={`/ofertas/${oferta?.id}`} className="font-semibold hover:text-primario">
+                      <Link href={`/ofertas/${oferta?.id}`} className="font-semibold hover:text-primario hover:underline underline-offset-2">
                         {oferta?.titulo ?? "Oferta"}
                       </Link>
                       <p className="text-xs text-texto-2">Enviada el {formatoFecha(p.subido_en)}</p>

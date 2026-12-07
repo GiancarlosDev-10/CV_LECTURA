@@ -1,14 +1,14 @@
 # E10. Informe de defectos e incidencias
 
-> **Plantilla:** Formatos 10 · **Estado:** borrador v0.1 (22/11/2026) · **Fuente de verdad:** este archivo.
-> Registra los defectos hallados hasta el 22/11/2026 en la preparación y en la primera medición oficial. Los defectos que encuentre el equipo al ejecutar los casos manuales (CP-027 a CP-052) se agregan como DEF-008 en adelante. Las incidencias del proceso de prueba (INC-001 a INC-005) están en E09, sección 9.3.
+> **Plantilla:** Formatos 10 · **Estado:** borrador v0.2 (06/12/2026) · **Fuente de verdad:** este archivo.
+> Registra los defectos hallados en la preparación, en la primera medición oficial (22/11/2026) y durante las pruebas manuales y de usabilidad del equipo (27/11 – 02/12/2026). Las incidencias del proceso de prueba (INC-001 a INC-007) están en E09, sección 9.3.
 
 | Campo | Valor |
 |---|---|
 | Código del entregable | E10 |
-| Sistema / versión | CV Lectura en producción. Defectos detectados en el commit `e1ac215` (primera medición) y en corridas locales de preparación (`ff56bb0`) |
+| Sistema / versión | CV Lectura en producción. Defectos detectados en `ff56bb0` (preparación), `e1ac215` (1.ª medición), `2a202e0` (SonarQube) y `7cb0407` / `b3fb6d7` (pruebas manuales del equipo) |
 | Responsable del registro | Giancarlos Ormeño |
-| Fecha | 22/11/2026 |
+| Fecha | 06/12/2026 |
 
 Registre un defecto por ficha. El código del defecto se mantiene en las pruebas (E09), el informe de resultados (E12) y las propuestas de mejora (E13).
 
@@ -34,8 +34,10 @@ La **prioridad** combina el impacto con la urgencia (E06 6.7): Alta = corregir a
 | DEF-005 | Nivel educativo técnico clasificado como universitario | Baja | Baja | RQ-FUN-01 | Abierto (aceptado) |
 | DEF-006 | Años de experiencia con desvío mayor a ± 0,5 en 3 CVs | Baja | Baja | RQ-FUN-01 | Abierto (aceptado) |
 | DEF-007 | 2 issues críticos de SonarQube en la herramienta de medición (no desplegada) | Baja | Media | RQ-MAN-02 | Cerrado |
+| DEF-008 | Registro de postulantes bloqueado en producción por límite de correos de confirmación y mensaje de error genérico | Media | Alta | RQ-FUN-04, RQ-INT-01 | Cerrado |
+| DEF-009 | Las postulaciones en revisión manual muestran un código parcial sin nombre ni fecha de envío | Baja | Baja | RQ-INT-01 | Abierto (aceptado) |
 
-No hay defectos de severidad crítica. Los dos defectos de severidad alta se cerraron con la segunda medición.
+No hay defectos de severidad crítica. Los dos defectos de severidad alta (DEF-001 y DEF-002) y los dos de prioridad alta hallados después (DEF-003 y DEF-008) están cerrados.
 
 ## FICHA DE DEFECTO DEF-001
 
@@ -235,6 +237,67 @@ No hay defectos de severidad crítica. Los dos defectos de severidad alta se cer
 | Causa probable | Uso de `.sort()` con su orden por defecto, que compara códigos de carácter |
 | Acción correctiva propuesta | Ordenar con `localeCompare` y comprobar que M01 y M02 no cambian al recalcular las 6 corridas. Ver AM-08 en E13 |
 | Estado | **Cerrado** el 22/11/2026 en el commit `0dec3a2`: 2.ª medición con 0 críticos (EV-16). Recalculadas las 6 corridas con el comparador corregido, M01 y M02 dan exactamente lo mismo (85,7 % / 0,919 y 96,7 % / 0,988) |
+
+## FICHA DE DEFECTO DEF-008
+
+| Campo | Valor |
+|---|---|
+| Código del defecto | DEF-008 |
+| Fecha de detección | 27/11/2026 |
+| Detectado por | Paul Carretero (al ejecutar la Tarea 1 de CP-048 en producción) |
+| Módulo / componente | M1 Autenticación · acción `registrar` (`src/app/_acciones/autenticacion.ts`) y configuración de Supabase Auth en producción (`cv-lectura-prod`) |
+| Caso de prueba relacionado | CP-048 (Tarea 1) y CP-027 |
+| Tipo / categoría | Funcional y usabilidad · configuración de entorno y mensajes de error |
+| Severidad | Media (bloqueaba el alta de nuevos postulantes tras 2 registros por hora y no informaba el motivo real) |
+| Prioridad | Alta (impedía que el equipo ejecutara las pruebas manuales y de usabilidad) |
+| Título breve del defecto | Registro de postulantes bloqueado en producción por límite de correos de confirmación y mensaje de error genérico |
+
+**Descripción detallada.** Al intentar crear su cuenta de usabilidad (`paul.usabilidad@example.com`) con una contraseña válida según las reglas de la aplicación, el sistema rechazaba el registro con el mensaje genérico *"No se pudo crear la cuenta. Verifica los datos o usa otro correo."*, sin indicar la causa. Las pruebas automatizadas no habían detectado el problema porque creaban usuarios temporales con la API de administración (`email_confirm: true`). Al traducir y registrar los códigos de error de Supabase se identificó la causa real: `over_email_send_rate_limit`. En Supabase producción permanecía activada por defecto la opción **Confirm email** (a diferencia de `supabase/config.toml` en local, donde `enable_confirmations = false`), lo que disparaba el límite de 2 correos por hora del servidor gratuito de Supabase e impedía iniciar sesión inmediatamente tras registrarse.
+
+**Pasos para reproducir.**
+1. Con la opción *Confirm email* activa en `cv-lectura-prod` y el commit `7cb0407`, abrir `https://cv-lectura.vercel.app/registro`.
+2. Registrar más de 2 cuentas nuevas en menos de una hora (o usar un correo `@example.com`).
+3. Observar el error mostrado en el formulario.
+
+| Campo | Valor |
+|---|---|
+| Resultado esperado | La cuenta de postulante se crea e inicia sesión en `/ofertas`; si Supabase rechaza el registro, se muestra el motivo concreto |
+| Resultado observado | Primero: mensaje genérico sin causa; tras desplegar `b3fb6d7`: *"Se alcanzó el límite de registros por hora. Intenta de nuevo en unos minutos."* (`over_email_send_rate_limit`) |
+| Entorno donde ocurre | Producción (Vercel + Supabase `cv-lectura-prod`), commit `7cb0407` |
+| Evidencia adjunta / código | Captura de Paul (27/11/2026) y verificación de cuentas creadas en BD (EV-21) |
+| Causa probable | Diferencia de configuración entre entorno local (`enable_confirmations = false`) y producción (confirmación activa por defecto) sumada a que `registrar` ocultaba el código de error de Supabase |
+| Acción correctiva propuesta | (1) Traducir los códigos de error de `signUp` a mensajes claros en español y registrar el código en el log del servidor; (2) desactivar *Confirm email* en `cv-lectura-prod` (`mailer_autoconfirm: true`) para alinearlo con el flujo de la aplicación y el entorno de evaluación. Ver AM-10 en E13 |
+| Estado | **Cerrado** el 27/11/2026: código en commit `b3fb6d7` y configuración aplicada en `cv-lectura-prod`. Verificación: los 4 integrantes registraron 11 cuentas de prueba en producción (10 activas + `paul.b` eliminada en CP-046) sin errores (EV-17 a EV-21) |
+
+## FICHA DE DEFECTO DEF-009
+
+| Campo | Valor |
+|---|---|
+| Código del defecto | DEF-009 |
+| Fecha de detección | 30/11/2026 |
+| Detectado por | Nancy Vilcas (al ejecutar CP-035 en producción) |
+| Módulo / componente | M5 Ranking · vista del reclutador (`src/app/reclutador/ofertas/[id]/page.tsx`) |
+| Caso de prueba relacionado | CP-035 |
+| Tipo / categoría | Usabilidad · claridad de la información al reclutador |
+| Severidad | Baja (no impide abrir ni revisar el CV ni altera el puntaje) |
+| Prioridad | Baja (documentar y proponer mejora) |
+| Título breve del defecto | Las postulaciones en revisión manual muestran un código parcial sin nombre ni fecha de envío |
+
+**Descripción detallada.** Cuando un CV queda en `pendiente_revision_manual` (por ejemplo un PDF escaneado sin texto en CP-035), `cv_extraido` es nulo y la tabla de ranking muestra el texto `Postulación <8 caracteres del UUID>` junto con el motivo (*«El PDF no contiene texto seleccionable»*), sin mostrar el nombre registrado en el perfil del postulante ni la fecha y hora de envío (`subido_en`). Cuando hay varias postulaciones en revisión manual en la misma oferta, al reclutador le cuesta distinguir a qué persona o momento corresponde cada fila sin abrirlas una por una.
+
+**Pasos para reproducir.**
+1. Postular a una oferta con un PDF escaneado (`cv-35-escaneado.pdf`).
+2. Ingresar como reclutador dueño de la oferta y revisar la sección de filas sin puntaje al final de la tabla.
+
+| Campo | Valor |
+|---|---|
+| Resultado esperado | Identificación clara de la postulación (nombre del perfil del postulante y fecha/hora de envío) junto al motivo de revisión |
+| Resultado observado | Se muestra `Postulación <prefijo UUID>` y el motivo, sin nombre del perfil ni fecha de envío |
+| Entorno donde ocurre | Producción, commit `b3fb6d7` |
+| Evidencia adjunta / código | EV-20 (observación de Nancy en CP-035, paso 3) y código en `src/app/reclutador/ofertas/[id]/page.tsx` (líneas 44 y 142) |
+| Causa probable | La consulta del ranking no une la tabla `perfiles` para obtener el nombre de respaldo y el subtítulo de la fila reemplaza la fecha de envío por el motivo de revisión |
+| Acción correctiva propuesta | Mostrar el nombre del perfil cuando `cv_extraido` sea nulo e incluir siempre la fecha/hora de envío junto al motivo; agrupar con las observaciones de usabilidad de Paul en AM-11 (E13) |
+| Estado | **Abierto (aceptado)** como mejora posterior a la entrega |
 
 ## 10.3 Observaciones de SonarQube que no son defectos
 

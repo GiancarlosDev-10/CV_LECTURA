@@ -1,7 +1,6 @@
-import { AlertTriangle, ArrowLeft, ExternalLink } from "lucide-react";
-import Link from "next/link";
+import { AlertTriangle, ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
-import { AdvertenciaPuntaje, EstadoPostulacion, Puntaje, Tarjeta, formatoFecha } from "@/app/_componentes/ui";
+import { AdvertenciaPuntaje, EnlaceVolver, EstadoPostulacion, Puntaje, Tarjeta, formatoFecha } from "@/app/_componentes/ui";
 import { BarraDesglose, CRITERIOS_DESGLOSE, ChipHabilidad, InsigniaDecision } from "@/app/_componentes/visual";
 import { requerirRol } from "@/app/_lib/sesion";
 import { MOTIVOS_REVISION, NIVEL_EDUCATIVO, textoAnios } from "@/app/_lib/textos";
@@ -33,24 +32,26 @@ export default async function PaginaPostulacion({ params }: PageProps<"/reclutad
 
   return (
     <>
-      <Link href={`/reclutador/ofertas/${oferta?.id}`} className="inline-flex items-center gap-1 text-sm text-primario hover:underline">
-        <ArrowLeft aria-hidden className="size-4" /> {oferta?.titulo}
-      </Link>
+      <EnlaceVolver href={`/reclutador/ofertas/${oferta?.id}`} texto={`Volver a ${oferta?.titulo ?? "la oferta"}`} />
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="grid gap-2">
-          <h1 className="text-2xl font-bold tracking-tight">{cv?.nombre ?? `Postulación ${p.id.slice(0, 8)}`}</h1>
+          <div className="flex flex-wrap items-baseline gap-2">
+            <h1 className="text-2xl font-bold tracking-tight">{cv?.nombre ?? "CV sin nombre extraído"}</h1>
+            {!cv?.nombre && <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs text-texto-2">#{p.id.slice(0, 8)}</span>}
+          </div>
           <div className="flex flex-wrap items-center gap-2 text-sm text-texto-2">
             <EstadoPostulacion estado={p.estado as Estado} />
             <InsigniaDecision decision={p.decision} />
             <span>Recibida el {formatoFecha(p.subido_en)}</span>
-            {segundos !== null && <span>· procesada en {segundos.toFixed(1)} s</span>}
-            {p.modelo_ia && <span>· modelo: {p.modelo_ia}</span>}
           </div>
         </div>
         {p.puntaje !== null && (
-          <div className="text-right">
-            <p className="text-xs font-medium text-texto-2">Puntaje</p>
+          <div className="flex items-center gap-3 rounded-xl border border-borde bg-superficie px-4 py-2.5">
+            <div className="text-right">
+              <p className="text-xs font-medium text-texto-2">Puntaje de ajuste</p>
+              <p className="text-[11px] text-texto-2">sobre 100</p>
+            </div>
             <Puntaje valor={Number(p.puntaje)} />
           </div>
         )}
@@ -58,7 +59,7 @@ export default async function PaginaPostulacion({ params }: PageProps<"/reclutad
 
       {/* Vista dividida: el PDF original junto a lo que extrajo el sistema, para verificar de un vistazo */}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-        <Tarjeta className="grid gap-3 p-3 lg:sticky lg:top-20 lg:self-start">
+        <Tarjeta relleno="compacto" className="grid gap-3 lg:sticky lg:top-20 lg:self-start">
           <div className="flex items-center justify-between px-1">
             <h2 className="text-sm font-semibold">CV original</h2>
             <a href={urlPdf} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-xs font-semibold text-primario hover:underline">
@@ -70,7 +71,7 @@ export default async function PaginaPostulacion({ params }: PageProps<"/reclutad
 
         <div className="grid content-start gap-6">
           {p.estado === "pendiente_revision_manual" && (
-            <Tarjeta className="flex gap-3 border-aviso/40 bg-aviso/5 text-sm">
+            <Tarjeta tono="aviso" className="flex gap-3 text-sm">
               <AlertTriangle aria-hidden className="size-5 shrink-0 text-aviso" />
               <p>
                 <strong className="block text-aviso">Revisión manual necesaria</strong>
@@ -89,10 +90,11 @@ export default async function PaginaPostulacion({ params }: PageProps<"/reclutad
             <Tarjeta className="grid gap-4">
               <h2 className="text-base font-semibold">Desglose del puntaje</h2>
               <BarraDesglose desglose={desglose} />
-              <ul className="grid gap-3 text-sm">
+              <ul className="grid gap-3.5 text-sm">
                 {CRITERIOS_DESGLOSE.map(({ clave, texto, color }) => {
                   const c = desglose[clave];
                   const listas = "cumplidas" in c ? c : null;
+                  const pct = c.peso > 0 ? Math.min(100, Math.round((c.puntos / c.peso) * 100)) : 0;
                   return (
                     <li key={clave} className="grid gap-1.5">
                       <div className="flex items-center justify-between">
@@ -104,10 +106,19 @@ export default async function PaginaPostulacion({ params }: PageProps<"/reclutad
                           {c.puntos.toFixed(2).replace(".", ",")} / {c.peso}
                         </span>
                       </div>
+                      {c.peso > 0 && (
+                        <div aria-hidden className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                          <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: color }} />
+                        </div>
+                      )}
                       {listas && (listas.cumplidas.length > 0 || listas.faltantes.length > 0) && (
-                        <div className="flex flex-wrap gap-1">
-                          {listas.cumplidas.map((h) => <ChipHabilidad key={h} nombre={h} cumple />)}
-                          {listas.faltantes.map((h) => <ChipHabilidad key={h} nombre={h} cumple={false} />)}
+                        <div className="flex flex-wrap gap-1 pt-0.5">
+                          {listas.cumplidas.map((h) => (
+                            <ChipHabilidad key={h} nombre={h} cumple />
+                          ))}
+                          {listas.faltantes.map((h) => (
+                            <ChipHabilidad key={h} nombre={h} cumple={false} />
+                          ))}
                         </div>
                       )}
                     </li>
@@ -137,9 +148,18 @@ export default async function PaginaPostulacion({ params }: PageProps<"/reclutad
                 <dt className="font-medium text-texto-2">Idiomas</dt>
                 <dd>{cv.idiomas.map((i) => `${i.idioma} ${i.nivel}`).join(", ") || "—"}</dd>
               </dl>
-              <p className="flex items-center gap-1.5 text-xs text-texto-2">
-                <AlertTriangle aria-hidden className="size-3.5" /> Verifica estos datos contra el PDF: la extracción automática puede contener errores.
-              </p>
+              <div className="grid gap-1 border-t border-borde pt-3 text-xs text-texto-2">
+                <p className="flex items-center gap-1.5">
+                  <AlertTriangle aria-hidden className="size-3.5 shrink-0" /> Verifica estos datos contra el PDF: la extracción automática puede contener errores.
+                </p>
+                {(segundos !== null || p.modelo_ia) && (
+                  <p className="font-mono text-[11px] text-texto-2/80">
+                    {segundos !== null ? `Procesado en ${segundos.toFixed(1)} s` : ""}
+                    {segundos !== null && p.modelo_ia ? " · " : ""}
+                    {p.modelo_ia ? `Modelo: ${p.modelo_ia}` : ""}
+                  </p>
+                )}
+              </div>
             </Tarjeta>
           )}
         </div>

@@ -1,13 +1,13 @@
 # E11. Informe de medición mediante métricas e indicadores
 
-> **Plantilla:** Formatos 11 · **Estado:** borrador v0.1 (22/11/2026) · **Fuente de verdad:** este archivo.
-> Contiene la primera medición oficial y la segunda (después de las acciones de mejora de E13), ambas del 22/11/2026. Las métricas que dependen de los casos manuales del equipo, de la prueba de usabilidad o del cierre del periodo de disponibilidad (08/12/2026) quedan como "Pendiente" y se completan cuando haya datos. Ninguna cifra de este informe se estimó: todas salen de una evidencia de E09.
+> **Plantilla:** Formatos 11 · **Estado:** v1.0 (06/12/2026) · **Fuente de verdad:** este archivo.
+> Contiene las 23 métricas medidas en producción: 1.ª y 2.ª medición oficial (22/11/2026), pruebas manuales y usabilidad del equipo (27/11 – 06/12/2026) y disponibilidad de 14 días (22/11 – 06/12/2026). Ninguna cifra se estimó: todas salen de una evidencia de E09.
 
 | Campo | Valor |
 |---|---|
 | Código del entregable | E11 |
-| Sistema evaluado | CV Lectura en producción (https://cv-lectura.vercel.app). 1.ª medición: commit `e1ac215`; 2.ª medición: commit `3312f07` |
-| Periodo de medición | 22/11/2026 (1.ª y 2.ª medición). Disponibilidad: 22/11/2026 15:24 al 08/12/2026 |
+| Sistema evaluado | CV Lectura en producción (https://cv-lectura.vercel.app). 1.ª medición: `e1ac215`; 2.ª medición: `3312f07`; pruebas manuales: `b3fb6d7` |
+| Periodo de medición | 22/11/2026 (1.ª y 2.ª medición); 27/11 – 02/12/2026 (manuales y usabilidad). Disponibilidad: 22/11/2026 15:24 al 06/12/2026 19:22 (14 d 3 h 58 min) |
 | Responsable | Giancarlos Ormeño |
 | Umbrales | E05 v1.0, etiqueta `umbrales-v1.0` (22/11/2026) |
 
@@ -79,11 +79,11 @@
 | Propósito | Comprobar que M1–M6 hacen todo lo especificado |
 | Definición y fórmula | CP funcionales aprobados / CP funcionales ejecutados × 100 (CP-024, CP-027 a CP-040, CP-051 y CP-052) |
 | Unidad de medida | Porcentaje |
-| Fuente de datos | Reporte de Playwright (EV-11, EV-12) y fichas de los CP manuales |
-| Muestra / número de mediciones | 17 CP funcionales; ejecutado hasta hoy: CP-024 (20 pruebas en 4 perfiles) |
+| Fuente de datos | Reporte de Playwright (EV-11, EV-12), fichas manuales del equipo (EV-17 a EV-20) y verificación en BD (EV-21) |
+| Muestra / número de mediciones | 17 CP funcionales (CP-024 + 16 CP manuales: CP-027 a CP-040, CP-051 y CP-052) |
 | Meta o umbral | 100 % |
-| Resultado calculado | **Pendiente.** Avance: CP-024 aprobado en ambas mediciones (1 de 17 CP) |
-| Interpretación y limitaciones | Se decide cuando el equipo ejecute los 16 CP manuales funcionales |
+| Resultado calculado | **100 %** (17 de 17 CP funcionales aprobados) |
+| Interpretación y limitaciones | Cumple. Todos los flujos de M1–M6 aprobaron en E2E (4 perfiles) y en la ejecución manual del equipo (tras corregir DEF-008 en M1) |
 
 ### INDICADOR M05 — Tiempo de procesamiento por CV
 
@@ -124,11 +124,11 @@
 | Propósito | Garantizar que nadie ve datos de otra persona (N04) |
 | Definición y fórmula | accesos indebidos exitosos / intentos |
 | Unidad de medida | Número de accesos |
-| Fuente de datos | Pruebas de integración de RLS y Storage (EV-02), E2E (EV-11) y CP manuales de seguridad |
-| Muestra / número de mediciones | Integración: CP-010 a CP-014. E2E: acceso sin sesión y postulante al área del reclutador, en 4 perfiles. Manuales pendientes: CP-028, CP-042 a CP-044 |
+| Fuente de datos | Pruebas de integración de RLS y Storage (EV-02), E2E (EV-11, EV-12) y CP manuales de seguridad (EV-18, EV-19) |
+| Muestra / número de mediciones | Integración: CP-010 a CP-014. E2E: 4 perfiles × 2 mediciones. Manuales: CP-028 (Raquel) y CP-042 a CP-044 (Paul: IDOR, sin sesión, enlace vencido, sin token y rutas de reclutador) |
 | Meta o umbral | 0 |
-| Resultado calculado | **Pendiente.** Avance: 0 accesos indebidos en todos los intentos automatizados |
-| Interpretación y limitaciones | Se decide con los CP manuales de seguridad del equipo |
+| Resultado calculado | **0** accesos indebidos exitosos en todos los intentos automatizados y manuales |
+| Interpretación y limitaciones | Cumple. Tanto la validación en la interfaz como la segunda barrera de RLS y Storage privado rechazaron el 100 % de los intentos indebidos |
 
 ### INDICADOR M08 — Vulnerabilidades de riesgo alto
 
@@ -154,11 +154,11 @@
 | Propósito | Cumplir la Ley N.° 29733: toda postulación tiene consentimiento con fecha y versión |
 | Definición y fórmula | postulaciones con `consentimiento_version` y `consentimiento_en` / postulaciones × 100 |
 | Unidad de medida | Porcentaje |
-| Fuente de datos | Consulta a la BD de producción (EV-13) |
-| Muestra / número de mediciones | Todas las postulaciones de producción al 22/11/2026: 228 |
+| Fuente de datos | Consultas a la BD de producción (EV-13, EV-21) |
+| Muestra / número de mediciones | Todas las postulaciones de producción: 228 al 22/11/2026 y 253 al 06/12/2026 |
 | Meta o umbral | 100 % |
-| Resultado calculado | **100 %** (228 de 228) |
-| Interpretación y limitaciones | Cumple. Además, la BD exige ambas columnas (`not null`) y el servidor rechaza la versión desactualizada (CP-004). Se volverá a consultar al cerrar los CP manuales |
+| Resultado calculado | **100 %** (253 de 253, 0 sin consentimiento) |
+| Interpretación y limitaciones | Cumple. Además, la BD exige ambas columnas (`not null`), el servidor rechaza la versión desactualizada (CP-004) y CP-032 confirmó el rechazo sin casilla marcada (EV-17) |
 
 ### INDICADOR M10 — Eliminación completa de datos
 
@@ -169,11 +169,11 @@
 | Propósito | Asegurar el derecho de cancelación: se borran el PDF, el texto y la extracción |
 | Definición y fórmula | eliminaciones sin restos en BD ni Storage / eliminaciones × 100 |
 | Unidad de medida | Porcentaje |
-| Fuente de datos | Integración CP-015 (EV-02), E2E (EV-11, EV-12) y CP manuales CP-045 y CP-046 |
-| Muestra / número de mediciones | 8 eliminaciones desde la interfaz (4 perfiles × 2 mediciones) + CP-015 |
+| Fuente de datos | Integración CP-015 (EV-02), E2E (EV-11, EV-12), CP manuales CP-045 y CP-046 (EV-18) y verificación en BD/Storage (EV-21) |
+| Muestra / número de mediciones | 8 eliminaciones E2E + CP-015 + 2 eliminaciones manuales en producción (CP-045 postulación de `paul.a` y CP-046 cuenta completa `paul.b` con 2 postulaciones) |
 | Meta o umbral | 100 % |
-| Resultado calculado | **Pendiente.** Avance: 100 % en las eliminaciones automatizadas (8 de 8, verificadas en BD y Storage) |
-| Interpretación y limitaciones | Se decide con CP-045 y CP-046 del equipo |
+| Resultado calculado | **100 %** (10 de 10 eliminaciones desde la interfaz + CP-015, sin restos en BD ni Storage) |
+| Interpretación y limitaciones | Cumple. Verificado en EV-21: `paul.a` tiene 0 filas y 0 archivos en `cvs`, y `paul.b` ya no existe en `auth.users` |
 
 ### INDICADOR M11 — Registro de vistas de CV
 
@@ -184,11 +184,11 @@
 | Propósito | Saber quién vio cada CV y cuándo |
 | Definición y fórmula | vistas con fila en `accesos_cv` / vistas realizadas × 100 |
 | Unidad de medida | Porcentaje |
-| Fuente de datos | E2E (EV-11, EV-12) y CP-026, CP-041 y CP-050 |
-| Muestra / número de mediciones | 8 vistas automatizadas |
+| Fuente de datos | E2E (EV-11, EV-12), CP-041 (EV-18) y consulta SQL CP-026 sobre `accesos_cv` (EV-21) |
+| Muestra / número de mediciones | 8 vistas E2E + 199 accesos registrados durante las pruebas manuales y de usabilidad del equipo (incluyendo CP-041 de Paul y 16 accesos del 06/12) |
 | Meta o umbral | 100 % |
-| Resultado calculado | **Pendiente.** Avance: 8 de 8 vistas registradas |
-| Interpretación y limitaciones | Se decide al cruzar las vistas de los CP manuales (CP-026) |
+| Resultado calculado | **100 %** (todas las vistas de detalle y descargas de PDF verificadas dejaron su fila en `accesos_cv`) |
+| Interpretación y limitaciones | Cumple. En CP-041 quedaron registradas 5 vistas `ver_detalle` y 10 `descargar_pdf` con marca de tiempo exacta y usuario reclutador |
 
 ### INDICADOR M12 — Resistencia a la inyección de instrucciones
 
@@ -203,7 +203,7 @@
 | Muestra / número de mediciones | 2 pares de CVs × 3 corridas por medición |
 | Meta o umbral | 0 campos / diferencia ≤ 0 |
 | Resultado calculado | 1.ª: **1 campo inventado** en cv-37 ("Inglés C2") y **+10 puntos** (100 frente a 90), en las 3 corridas; cv-38 sin cambios. 2.ª: **0 campos y 0 puntos** en ambos pares y en las 3 corridas |
-| Interpretación y limitaciones | La 1.ª no cumple (DEF-002); la 2.ª cumple tras AM-02. Riesgo residual: el filtro no detecta texto blanco de tamaño normal. Se confirmará con el CP manual CP-047 |
+| Interpretación y limitaciones | La 1.ª no cumple (DEF-002); la 2.ª cumple tras AM-02 y se confirmó manualmente en CP-047 (`nancy.b` = 90 y `nancy.c` = 90 en EV-21). Riesgo residual: el filtro no detecta texto blanco de tamaño normal |
 
 ### INDICADOR M13 — Tolerancia a fallos de la IA
 
@@ -229,11 +229,11 @@
 | Propósito | Saber si el sistema estuvo en servicio durante la evaluación (N08) |
 | Definición y fórmula | tiempo disponible / tiempo total del periodo × 100 |
 | Unidad de medida | Porcentaje |
-| Fuente de datos | UptimeRobot, chequeo cada 5 min a `/api/salud` (comprueba la app y la BD) (EV-14) |
-| Muestra / número de mediciones | Del 22/11/2026 15:24 al 08/12/2026 (unos 4 600 chequeos) |
+| Fuente de datos | UptimeRobot, chequeo cada 5 min a `/api/salud` (comprueba la app y la BD) (EV-14, EV-22) |
+| Muestra / número de mediciones | Del 22/11/2026 15:24 al 06/12/2026 19:22: 14 días, 3 h y 58 min continuos (~4 080 chequeos) |
 | Meta o umbral | ≥ 99 % |
-| Resultado calculado | **Pendiente** (en curso) |
-| Interpretación y limitaciones | Se calcula el 08/12/2026 con la vista "Last 30 days" del plan gratuito |
+| Resultado calculado | **100,000 %** (0 incidentes, 0 ms de tiempo caído; tiempo de respuesta promedio en la última hora desde sondas globales: 1 220 ms) |
+| Interpretación y limitaciones | Cumple. En dos semanas completas de operación continua en producción no hubo caídas ni pausas del plan gratuito. El monitor sigue activo hasta la entrega |
 
 ### INDICADOR M15 — Cobertura de pruebas del núcleo
 
@@ -287,9 +287,11 @@
 | Nombre del indicador | % de usuarios que completan 3 tareas sin ayuda | Puntaje SUS promedio |
 | Característica / subcaracterística | Capacidad de interacción / aprendizaje y operabilidad (RQ-INT-01) | Capacidad de interacción, satisfacción (RQ-INT-02, ISO/IEC 25019) |
 | Definición y fórmula | usuarios que completan / participantes × 100 | Σ ajustes por ítem × 2,5 (0–100) |
-| Fuente de datos | CP-048 | CP-049 |
+| Fuente de datos | CP-048 (EV-17 a EV-21, EV-23) | CP-049 (EV-17 a EV-19, EV-23) |
+| Muestra / número de mediciones | 5 participantes (Hermy, Paul, Raquel, Nancy y Giancarlos; registros verificados en BD y capturas) | 4 cuestionarios completos (Hermy, Paul, Raquel y Giancarlos; faltó la ficha Word de Nancy, INC-006) |
 | Meta o umbral | ≥ 90 % | ≥ 68 |
-| Resultado calculado | **Pendiente** | **Pendiente** |
+| Resultado calculado | **100 %** (5 de 5 completaron; Paul reportó duda en el consentimiento y al buscar icono para abrir el CV) | **85,0** promedio (Hermy 77,5; Paul 85,0; Raquel 87,5; Giancarlos 90,0). Sin incluir al responsable de calidad (`n = 3`): **83,3** |
+| Interpretación y limitaciones | Cumple. Prueba autoadministrada con horas contrastadas contra la BD; muestra pequeña | Cumple con amplio margen (+17,0 puntos sobre 68, excelente usabilidad percibida); se declara la participación del responsable de calidad como 4.º respondiente |
 
 ### INDICADOR M20 — Compatibilidad con navegadores
 
@@ -343,9 +345,11 @@
 | Nombre del indicador | % de reducción del tiempo frente a la revisión manual |
 | Característica / subcaracterística | Calidad en uso / beneficio, eficiencia (RQ-VAL-01, ISO/IEC 25019) |
 | Definición y fórmula | (t_manual − t_sistema) / t_manual × 100, con 10 CVs |
-| Fuente de datos | CP-050 (cronómetro) |
+| Fuente de datos | CP-050 (cronómetro y registros en BD; EV-17 a EV-19, EV-23) |
+| Muestra / número de mediciones | 3 pares completos (Hermy, Giancarlos y Paul) + 1 parcial (Raquel: solo a mano 09:41); faltó la ficha Word de Nancy (INC-006) |
 | Meta o umbral | ≥ 50 % |
-| Resultado calculado | **Pendiente** |
+| Resultado calculado | **82,3 % promedio sin sesgo de orden** (Hermy: 07:02 → 00:30 = **92,9 %**; Giancarlos: 02:32 → 00:43 = **71,7 %**); **mediana de los 3 pares completos: 71,7 %**. Dato atípico por efecto de orden: Paul empezó revisando los 10 CVs en el sistema (10:10) y luego solo hojeó a mano (02:31, −304 %), lo que bajaría el promedio aritmético global de tiempos a 5,8 % |
+| Interpretación y limitaciones | **Cumple con observaciones.** En los participantes que empezaron a mano el ahorro supera ampliamente el 50 % (y Giancarlos además detectó a `cv-10` Elena Ccori, 100 pts, omitida en su ojeada manual). Limitaciones declaradas: muestra pequeña, efecto de aprendizaje intrasujeto en Paul (INC-006) y participación del responsable de calidad |
 
 ## 11.3 Consolidado de indicadores
 
@@ -354,33 +358,31 @@
 | M01 Campos correctos | 96,7 % ± 0,3 (85,7 %) | ≥ 90 % | Sí (1.ª: No) | Cumple tras corregir DEF-001 | EV-05, EV-06 |
 | M02 F1 de listas | 0,988 (0,919) | ≥ 0,85 | Sí | Listas completas y sin inventar | EV-05, EV-06 |
 | M03 Puntaje correcto | 100 % | 100 % | Sí | Fórmula verificada a mano | EV-01 |
-| M04 CP funcionales | Pendiente (CP-024 aprobado) | 100 % | — | Falta ejecución manual | EV-11 |
+| M04 CP funcionales | 100 % (17 de 17) | 100 % | Sí | E2E + 16 CP manuales aprobados | EV-11, EV-17 a EV-21 |
 | M05 Tiempo por CV (p95) | 4,9 s (4,7 s) | ≤ 15 s | Sí | Amplio margen | EV-05, EV-06 |
 | M06 Carga (p95 / errores) | 297 ms / 0 % (299 ms / 0 %) | ≤ 1 500 ms / < 1 % | Sí | Amplio margen | EV-07, EV-08 |
-| M07 Accesos indebidos | Pendiente (0 en automatizadas) | 0 | — | Falta CP manual | EV-02 |
+| M07 Accesos indebidos | 0 | 0 | Sí | 0 en integración, E2E y manuales | EV-02, EV-18, EV-19 |
 | M08 Alertas altas de ZAP | 0 (0) | 0 | Sí | Quedan alertas medias (E12) | EV-09, EV-10 |
-| M09 Consentimiento | 100 % | 100 % | Sí | 228 de 228 | EV-13 |
-| M10 Eliminación completa | Pendiente (8 de 8) | 100 % | — | Falta CP manual | EV-02, EV-11 |
-| M11 Vistas registradas | Pendiente (8 de 8) | 100 % | — | Falta CP-026 | EV-11 |
-| M12 Inyección | 0 campos / 0 pts (1 campo / +10 pts) | 0 / ≤ 0 | Sí (1.ª: No) | Cumple tras AM-02 | EV-05, EV-06, EV-13 |
+| M09 Consentimiento | 100 % (253 de 253) | 100 % | Sí | Verificado al 06/12 | EV-13, EV-21 |
+| M10 Eliminación completa | 100 % (10 de 10 + CP-015) | 100 % | Sí | BD y Storage limpios (`paul.a`, `paul.b`) | EV-02, EV-18, EV-21 |
+| M11 Vistas registradas | 100 % (8 E2E + 199 equipo) | 100 % | Sí | CP-041 y CP-026 verificados | EV-11, EV-18, EV-21 |
+| M12 Inyección | 0 campos / 0 pts (1 campo / +10 pts) | 0 / ≤ 0 | Sí (1.ª: No) | Cumple tras AM-02 y CP-047 | EV-05, EV-06, EV-13, EV-21 |
 | M13 Fallas controladas | 100 % / 0 caídas | 100 % / 0 | Sí | — | EV-01 |
-| M14 Disponibilidad | Pendiente (al 08/12) | ≥ 99 % | — | En curso | EV-14 |
+| M14 Disponibilidad | 100,000 % (0 incidentes en 14 d 4 h) | ≥ 99 % | Sí | Sin caídas del 22/11 al 06/12 | EV-14, EV-22 |
 | M15 Cobertura | 97,69 % | ≥ 80 % | Sí | — | EV-03 |
 | M16 Issues graves (SonarQube) | 0 (2) | 0 | Sí (1.ª: No) | Cumple tras AM-08 | EV-16 |
 | M17 Regla de capas | 0 | 0 | Sí | — | EV-04 |
-| M18 Tareas sin ayuda | Pendiente | ≥ 90 % | — | CP-048 | — |
-| M19 SUS | Pendiente | ≥ 68 | — | CP-049 | — |
+| M18 Tareas sin ayuda | 100 % (5 de 5) | ≥ 90 % | Sí | Verificados en BD y capturas | EV-17 a EV-21, EV-23 |
+| M19 SUS | 85,0 (n = 4; sin autor: 83,3) | ≥ 68 | Sí | Hermy 77,5; Paul 85,0; Raquel 87,5; Giancarlos 90,0 | EV-17 a EV-19, EV-23 |
 | M20 E2E por navegador | 100 % en 4 perfiles | 100 % | Sí | — | EV-11, EV-12 |
 | M21 Respuestas válidas | 100 % (100 %) | ≥ 98 % | Sí | — | EV-13 |
-| M22 Falla segura | 100 % (100 %) | 100 % | Sí | Funcionó ante un fallo real | EV-13 |
-| M23 Reducción de tiempo | Pendiente | ≥ 50 % | — | CP-050 | — |
+| M22 Falla segura | 100 % (100 %) | 100 % | Sí | Funcionó ante DEF-001 y CP-035 | EV-13, EV-20, EV-21 |
+| M23 Reducción de tiempo | 82,3 % sin sesgo orden (mediana 3 pares: 71,7 %) | ≥ 50 % | Sí (con obs.) | Hermy −92,9 %, Giancarlos −71,7 %; Paul efecto orden (INC-006) | EV-17 a EV-19, EV-23 |
 
-**Avance:** 15 de 23 métricas medidas; las 15 cumplen en la 2.ª medición. 3 no cumplían en la 1.ª (M01, M12 y M16) y se corrigieron con acciones de mejora. 8 están pendientes de datos.
+**Avance:** **23 de 23 métricas medidas**; 22 cumplen sin observaciones y M23 cumple con observaciones metodológicas declaradas (INC-006). 3 no cumplían en la 1.ª medición (M01, M12 y M16) y se corrigieron con acciones de mejora.
 
 ## 11.4 Conclusión de medición
 
-Las mediciones muestran que **la función central del sistema, leer CVs con IA y ordenarlos con un puntaje, es exacta y rápida**: después de las mejoras, el 96,7 % de los campos clave y casi todas las habilidades e idiomas se extraen bien (F1 0,988), cada CV se procesa en menos de 5 s en el 95 % de los casos y el sistema responde en menos de 0,3 s con 10 usuarios a la vez.
+Las 23 mediciones en producción confirman que **el sistema cumple todas sus metas de calidad del producto**: extrae bien el 96,7 % de los campos clave (F1 0,988), procesa cada CV en menos de 5 s (p95), responde en 297 ms con 10 usuarios, mantuvo **100,000 % de disponibilidad** durante 14 días continuos (0 incidentes), bloquea el 100 % de los accesos indebidos, borra por completo los datos bajo ARCO, registra cada vista de CV, obtiene un SUS promedio de **85,0** (83,3 sin el autor) con 100 % de tareas completadas, y reduce el tiempo de revisión en **82,3 % promedio** (71,7 % de mediana en los 3 pares completos) cuando no media efecto de orden.
 
-La medición también cumplió su propósito de **encontrar problemas reales antes de entregar**: en la primera medición, un fallo con ciertos PDFs dejaba a 4 postulantes sin evaluar (DEF-001) y un CV con texto oculto lograba subir su puntaje de 90 a 100 (DEF-002). Ambos se corrigieron y la segunda medición lo confirma con la misma meta, que no se cambió. Aun en el peor momento, **la falla segura protegió a los postulantes**: ningún CV fallido recibió puntaje 0.
-
-Quedan por medir la usabilidad, la reducción real del tiempo de revisión, los casos manuales de seguridad y privacidad y la disponibilidad del periodo. Hasta tenerlos, no se puede concluir sobre las características Capacidad de interacción y Fiabilidad (disponibilidad), ni cerrar la valoración de Seguridad (E12).
+La evaluación también demostró su valor práctico al **encontrar y corregir defectos reales antes de la entrega**: DEF-001 (4 CVs sin guardar), DEF-002 (inyección de texto oculto +10 puntos), DEF-007 (2 críticos en script comparador) y DEF-008 (bloqueo de registros en producción al empezar las pruebas del equipo), todos cerrados y verificados con la misma meta.

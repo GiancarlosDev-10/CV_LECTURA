@@ -1,28 +1,79 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variante = "primario" | "secundario" | "fantasma" | "peligro";
+type Variante = "primario" | "secundario" | "fantasma" | "peligro" | "neutro";
+type Tamano = "sm" | "md";
 
 const ESTILO_BOTON: Record<Variante, string> = {
   primario: "bg-primario text-white hover:bg-primario-oscuro border-transparent",
   secundario: "bg-superficie text-primario border-primario hover:bg-primario-suave",
-  fantasma: "bg-transparent text-texto-2 border-transparent hover:bg-borde/60",
+  fantasma: "bg-transparent text-texto-2 border-transparent hover:bg-borde/60 hover:text-texto",
   peligro: "bg-superficie text-error border-error hover:bg-error/5",
+  neutro: "bg-slate-700 text-white hover:bg-slate-800 border-transparent",
+};
+
+const TAMANO_BOTON: Record<Tamano, string> = {
+  sm: "px-2.5 py-1.5 text-xs",
+  md: "px-4 py-2.5 text-sm",
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-lg border font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60";
 
-export function Boton({ variante = "primario", className = "", ...props }: ComponentProps<"button"> & { variante?: Variante }) {
-  return <button className={`${base} ${ESTILO_BOTON[variante]} ${className}`} {...props} />;
+export function Boton({
+  variante = "primario",
+  tamano = "md",
+  className = "",
+  ...props
+}: ComponentProps<"button"> & { variante?: Variante; tamano?: Tamano }) {
+  return <button className={`${base} ${TAMANO_BOTON[tamano]} ${ESTILO_BOTON[variante]} ${className}`} {...props} />;
 }
 
-export function BotonEnlace({ variante = "primario", className = "", ...props }: ComponentProps<typeof Link> & { variante?: Variante }) {
-  return <Link className={`${base} ${ESTILO_BOTON[variante]} ${className}`} {...props} />;
+export function BotonEnlace({
+  variante = "primario",
+  tamano = "md",
+  className = "",
+  ...props
+}: ComponentProps<typeof Link> & { variante?: Variante; tamano?: Tamano }) {
+  return <Link className={`${base} ${TAMANO_BOTON[tamano]} ${ESTILO_BOTON[variante]} ${className}`} {...props} />;
 }
 
-export function Tarjeta({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-xl border border-borde bg-superficie p-6 ${className}`}>{children}</section>;
+const RELLENO_TARJETA = {
+  normal: "p-6",
+  compacto: "p-3",
+  ninguno: "p-0",
+} as const;
+
+const TONO_TARJETA = {
+  normal: "border-borde bg-superficie",
+  aviso: "border-aviso/40 bg-aviso/5",
+} as const;
+
+export function Tarjeta({
+  children,
+  relleno = "normal",
+  tono = "normal",
+  className = "",
+}: {
+  children: ReactNode;
+  relleno?: keyof typeof RELLENO_TARJETA;
+  tono?: keyof typeof TONO_TARJETA;
+  className?: string;
+}) {
+  return <section className={`rounded-xl border ${TONO_TARJETA[tono]} ${RELLENO_TARJETA[relleno]} ${className}`}>{children}</section>;
+}
+
+export function EnlaceVolver({ href, texto }: { href: string; texto: string }) {
+  return (
+    <Link
+      href={href}
+      className="inline-flex w-fit items-center gap-1.5 rounded-lg px-2 py-1 -ml-2 text-sm font-medium text-texto-2 transition-colors hover:bg-slate-200/60 hover:text-primario"
+    >
+      <ArrowLeft aria-hidden className="size-4" />
+      {texto}
+    </Link>
+  );
 }
 
 export function Campo({
@@ -41,7 +92,7 @@ export function Campo({
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : ayuda ? `${id}-ayuda` : undefined}
-        className="rounded-lg border border-slate-300 bg-superficie px-3 py-2 text-sm aria-invalid:border-error"
+        className="rounded-lg border border-slate-300 bg-superficie px-3 py-2 text-sm transition-colors hover:border-slate-400 aria-invalid:border-error"
         {...props}
       />
       {ayuda && !error && (

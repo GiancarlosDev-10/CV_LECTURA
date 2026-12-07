@@ -24,7 +24,7 @@ function runs(texto, base = {}) {
 }
 
 function celdas(linea) {
-  return linea.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+  return linea.trim().replace(/^\|/, "").replace(/\|$/, "").split(/(?<!\\)\|/).map((c) => c.replace(/\\\|/g, "|").trim());
 }
 
 function anchos(filas, n) {

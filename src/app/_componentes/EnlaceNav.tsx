@@ -4,10 +4,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
-/** Enlace de navegación que marca la sección actual (aria-current) */
-export function EnlaceNav({ href, exacto = false, children }: { href: string; exacto?: boolean; children: ReactNode }) {
+/** Enlace de navegación que marca la sección actual (aria-current). */
+export function EnlaceNav({
+  href,
+  exacto = false,
+  excluirPrefijo,
+  children,
+}: {
+  href: string;
+  exacto?: boolean;
+  excluirPrefijo?: string;
+  children: ReactNode;
+}) {
   const ruta = usePathname();
-  const activo = exacto ? ruta === href : ruta === href || ruta.startsWith(`${href}/`);
+  const excluido = excluirPrefijo ? ruta === excluirPrefijo || ruta.startsWith(`${excluirPrefijo}/`) : false;
+  const coincide = exacto ? ruta === href : ruta === href || ruta.startsWith(`${href}/`);
+  const activo = coincide && !excluido;
+
   return (
     <Link
       href={href}

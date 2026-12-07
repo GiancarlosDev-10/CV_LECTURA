@@ -86,8 +86,8 @@ El plan sigue el proceso de evaluación de ISO/IEC 25040:2024 (definir, diseñar
 | Supabase (dev y prod) | Base de datos, autenticación, archivos y RLS | Giancarlos Ormeño | Plan gratuito; dos proyectos en São Paulo |
 | OpenAI | Extracción de datos del CV | Giancarlos Ormeño | Se compra saldo recién para medir; antes se usa el extractor simulado |
 | Vitest, Playwright, k6, OWASP ZAP, SonarQube Community, ESLint | Pruebas y análisis | Giancarlos Ormeño | Gratuitos; k6, ZAP y SonarQube se ejecutan desde la PC |
-| UptimeRobot | Monitoreo de disponibilidad | Giancarlos Ormeño | Plan gratuito; **monitor pendiente de crear** (límite 24/11/2026) |
-| Dataset de 40 CVs ficticios | Datos de prueba | Giancarlos Ormeño; CVs 31–34 del equipo | 36 de 40 generados; faltan los 4 del equipo |
+| UptimeRobot | Monitoreo de disponibilidad | Giancarlos Ormeño | Plan gratuito; monitor activo desde el 22/11/2026 15:24 (EV-14) |
+| Dataset de 40 CVs ficticios | Datos de prueba | Giancarlos Ormeño; CVs 31–34 del equipo | 40 de 40 generados (incluye cv-31 a cv-34 del equipo) |
 | Integrantes del equipo | CP manuales, usabilidad y revisión cronometrada | Cada integrante | Sesión conjunta de 1 hora como contingencia |
 
 ## 6.7 Gestión de cambios y no conformidades
@@ -114,21 +114,21 @@ El plan sigue el proceso de evaluación de ISO/IEC 25040:2024 (definir, diseñar
 | Repositorio, CI y Supabase dev | Giancarlos Ormeño | 13/11/2026 | 14/11/2026 | Hecho |
 | Núcleo (dominio, puntaje, casos de uso) con pruebas | Giancarlos Ormeño | 14/11/2026 | 16/11/2026 | Hecho |
 | Supabase prod y despliegue en Vercel | Giancarlos Ormeño | 15/11/2026 | 24/11/2026 | Hecho (15/11) |
-| Pantallas de reclutador y postulante (M1–M6) | Giancarlos Ormeño | 16/11/2026 | 24/11/2026 | En proceso |
+| Pantallas de reclutador y postulante (M1–M6) | Giancarlos Ormeño | 16/11/2026 | 24/11/2026 | Hecho |
 | Dataset de prueba (40 CVs) | Giancarlos Ormeño | 17/11/2026 | 18/11/2026 | Hecho |
 | CVs con el formato de cada integrante (cv-31 a cv-34) | Raquel, Hermy, Nancy y Paul | 19/11/2026 | 19/11/2026 | Hecho |
 | Monitor de disponibilidad | Giancarlos Ormeño | 18/11/2026 | 24/11/2026 | Hecho (22/11/2026 15:24) |
 | Borradores E01–E04 | Giancarlos Ormeño | 18/11/2026 | 20/11/2026 | Hecho (v0.1) |
-| Borradores E05–E08 | Giancarlos Ormeño | 18/11/2026 | 27/11/2026 | En proceso |
+| Borradores E05–E08 | Giancarlos Ormeño | 18/11/2026 | 27/11/2026 | Hecho (18/11/2026) |
 | Congelamiento de umbrales (E05 v1.0, `umbrales-v1.0`) | Equipo | 22/11/2026 | 22/11/2026 | Hecho |
 | Pruebas E2E, script comparador y script de medición | Giancarlos Ormeño | 20/11/2026 | 27/11/2026 | Hecho (22/11/2026) |
 | Ejecución: automatizadas, ZAP, k6, 3 corridas de extracción | Giancarlos Ormeño | 27/11/2026 | 04/12/2026 | Hecho (22/11/2026), adelantado |
-| Ejecución de CP manuales | Raquel, Hermy, Nancy y Paul | 24/11/2026 | 27/11/2026 (adelantado) | Pendiente |
-| Prueba de tareas, SUS y revisión cronometrada | Equipo + externos | 23/11/2026 | 24/11/2026 (adelantado) | Pendiente |
-| E09, E10 y E11 (primera medición) | Giancarlos Ormeño | 30/11/2026 | 04/12/2026 | Borrador v0.1 (22/11/2026), con los automatizados |
-| Acciones de mejora y segunda medición | Giancarlos Ormeño | 04/12/2026 | 09/12/2026 | Hecho para DEF-001, DEF-002 y DEF-004 (22/11/2026) |
-| Fin del periodo de monitoreo de disponibilidad | Giancarlos Ormeño | — | 08/12/2026 | En curso |
-| E12 y E13 (antes y después) | Giancarlos Ormeño | 04/12/2026 | 09/12/2026 | Pendiente |
+| Ejecución de CP manuales | Raquel, Hermy, Nancy y Paul | 24/11/2026 | 02/12/2026 | Hecho (27/11 – 02/12; verificado en BD el 06/12) |
+| Prueba de tareas, SUS y revisión cronometrada | Equipo | 27/11/2026 | 06/12/2026 | Hecho (CP-048 5/5, CP-049 4/4 SUS 85,0, CP-050 con obs.; INC-006) |
+| E09, E10 y E11 (mediciones y pruebas manuales) | Giancarlos Ormeño | 22/11/2026 | 06/12/2026 | Hecho v1.0 (06/12/2026) |
+| Acciones de mejora y segunda medición | Giancarlos Ormeño | 22/11/2026 | 27/11/2026 | Hecho para DEF-001, DEF-002, DEF-004, DEF-007 y DEF-008 |
+| Fin del periodo de monitoreo de disponibilidad | Giancarlos Ormeño | 22/11/2026 | 06/12/2026 | Hecho (14 d 4 h continuas: 100,000 %, 0 incidentes, EV-22) |
+| E12 y E13 (antes y después) | Giancarlos Ormeño | 22/11/2026 | 06/12/2026 | Hecho v1.0 (06/12/2026) |
 | Congelamiento del código, E14 y anexos | Equipo | 09/12/2026 | 11/12/2026 | Pendiente |
 | **Entrega del expediente** | Equipo | — | 11/12/2026 | Pendiente |
 | Diapositivas, ensayo y **sustentación** | Equipo | 11/12/2026 | 18/12/2026 | Pendiente |

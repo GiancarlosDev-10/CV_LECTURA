@@ -1,7 +1,5 @@
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BotonEnlace, Tarjeta, TituloPagina } from "@/app/_componentes/ui";
+import { BotonEnlace, EnlaceVolver, Tarjeta, TituloPagina } from "@/app/_componentes/ui";
 import { requerirRol } from "@/app/_lib/sesion";
 import type { RequisitosOferta } from "@/dominio/entidades/oferta";
 import { FormularioOferta } from "../../_formulario/FormularioOferta";
@@ -27,9 +25,7 @@ export default async function PaginaEditarOferta({ params }: PageProps<"/recluta
 
   return (
     <>
-      <Link href={`/reclutador/ofertas/${id}`} className="inline-flex items-center gap-1 text-sm text-primario hover:underline">
-        <ArrowLeft aria-hidden className="size-4" /> Volver a la oferta
-      </Link>
+      <EnlaceVolver href={`/reclutador/ofertas/${id}`} texto="Volver a la oferta" />
       <TituloPagina titulo="Editar oferta" subtitulo="Solo se puede editar mientras la oferta no tenga postulaciones." />
       {tienePostulaciones ? (
         <Tarjeta className="grid justify-items-start gap-3">

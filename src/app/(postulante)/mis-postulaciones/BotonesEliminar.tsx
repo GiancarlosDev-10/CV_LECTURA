@@ -10,8 +10,8 @@ export function BotonEliminarPostulacion({ postulacionId }: { postulacionId: str
   return (
     <Boton
       variante="peligro"
+      tamano="sm"
       disabled={pendiente}
-      className="px-2.5 py-1.5 text-xs"
       onClick={() => {
         if (confirm("¿Eliminar esta postulación, tu CV y los datos extraídos? No se puede deshacer.")) {
           iniciar(async () => void (await accionEliminarPostulacion(postulacionId)));

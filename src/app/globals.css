@@ -34,6 +34,10 @@ body {
   color: var(--color-texto);
 }
 
+button:not(:disabled) {
+  cursor: pointer;
+}
+
 :focus-visible {
   outline: 3px solid color-mix(in srgb, var(--color-primario) 45%, transparent);
   outline-offset: 2px;

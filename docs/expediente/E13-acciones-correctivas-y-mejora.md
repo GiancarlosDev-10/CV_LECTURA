@@ -1,14 +1,14 @@
 # E13. Plan de acciones correctivas y mejora
 
-> **Plantilla:** Formatos 13 · **Estado:** borrador v0.1 (22/11/2026) · **Fuente de verdad:** este archivo.
-> Cada acción sigue el ciclo PHVA (ISO 9001:2026): **Planificar** la corrección a partir de la causa, **Hacer** el cambio con su prueba de regresión, **Verificar** volviendo a medir con la misma meta y **Actuar**, dejando la corrección como estándar (prueba automatizada que impide que el defecto vuelva). Los hallazgos que surjan de los casos manuales del equipo se agregan como AM-10 en adelante.
+> **Plantilla:** Formatos 13 · **Estado:** borrador v0.2 (06/12/2026) · **Fuente de verdad:** este archivo.
+> Cada acción sigue el ciclo PHVA (ISO 9001:2026): **Planificar** la corrección a partir de la causa, **Hacer** el cambio con su prueba de regresión, **Verificar** volviendo a medir con la misma meta y **Actuar**, dejando la corrección como estándar. Incluye las acciones derivadas de las pruebas manuales del equipo (AM-10 y AM-11).
 
 | Campo | Valor |
 |---|---|
 | Código del entregable | E13 |
 | Sistema evaluado | CV Lectura en producción (https://cv-lectura.vercel.app) |
 | Responsable de seguimiento | Giancarlos Ormeño |
-| Fecha | 22/11/2026 |
+| Fecha | 06/12/2026 |
 
 ## 13.1 Objetivo
 
@@ -34,6 +34,8 @@ Ninguna meta se cambió para lograrlo (E05 5.7).
 | AM-07 | DEF-005, DEF-006 | La IA infiere el nivel educativo cuando el CV no lo dice y lee mal algunas fechas | **Preventiva:** guardar las fechas y la institución que devuelve la IA, para que el reclutador y el equipo puedan auditarlas, y clasificar el tipo de institución en el código | Baja | Giancarlos Ormeño | 3 h | Después de la entrega | M01 ≥ 98 % sin errores en años ni nivel educativo | Pendiente |
 | AM-08 | DEF-007 (RQ-MAN-02) | `.sort()` sin comparador en el script comparador | **Correctiva:** ordenar con `localeCompare`; además, `type` explícito en el botón "Salir", expresión regular más simple en el extractor simulado y manejo del error en el script de sesión de k6 | Media | Giancarlos Ormeño | 30 min | 22/11/2026 | 0 issues bloqueantes o críticos | Commit `0dec3a2`; EV-16 |
 | AM-09 | Observación de SonarQube (E10 10.3) | El CI instala dependencias permitiendo sus scripts de instalación | **Preventiva:** probar `npm ci --ignore-scripts` en el CI y mantenerlo si la compilación y las pruebas pasan | Baja | Giancarlos Ormeño | 1 h | Después de la entrega | CI en verde sin la observación | Pendiente |
+| AM-10 | DEF-008 (RQ-FUN-04, RQ-INT-01) | Confirmación de correo activa por defecto en Supabase producción (límite 2 correos/hora) y acción `registrar` que ocultaba el código de error con un mensaje genérico | **Correctiva:** traducir los códigos de `signUp` a mensajes accionables en español con registro en log de servidor (`src/app/_acciones/autenticacion.ts`) y desactivar *Confirm email* en `cv-lectura-prod` (`mailer_autoconfirm: true`) | Alta | Giancarlos Ormeño | 30 min | 27/11/2026 | 100 % de los registros del equipo en producción exitosos y con errores específicos si fallan | Commit `b3fb6d7`; EV-17 a EV-21 (11 cuentas creadas sin error) |
+| AM-11 | DEF-009 y apreciaciones del equipo (EV-17, EV-18, EV-20) | En revisión manual no se muestra nombre ni fecha; en el ranking el enlace al CV depende solo del nombre y no hay filtro de no revisados | **Preventiva / usabilidad:** mostrar el nombre del perfil y la fecha de envío en filas en revisión manual, añadir un botón/enlace explícito "Ver CV" y un filtro "Sin revisar" en el ranking | Baja | Giancarlos Ormeño | 2–3 h | Después de la entrega | Identificación directa de filas en revisión manual y menor tiempo de localización del CV | Pendiente |
 
 ## 13.3 Priorización
 
@@ -48,6 +50,8 @@ Ninguna meta se cambió para lograrlo (E05 5.7).
 | AM-07 | Bajo: mejora 3 a 6 campos de 170 | Medio (3 h) | Bajo: RQ-FUN-01 ya cumple con margen y el reclutador ve el PDF | **Baja** |
 | AM-08 | Medio: RQ-MAN-02 pasa a cumplir; sin efecto para el usuario | Muy bajo (30 min) | Bajo: el código no se despliega y no altera las métricas | **Media:** se hizo por su bajo costo y porque hacía fallar un requisito |
 | AM-09 | Bajo: protege la cadena de suministro del CI | Bajo (1 h) | Bajo | **Baja**: después de la entrega |
+| AM-10 | Alto: desbloquea el registro de postulantes en producción y aclara los errores de autenticación | Muy bajo (30 min) | Alto: impedía ejecutar las pruebas manuales y usar el registro público | **Alta:** se aplicó el mismo día del reporte (27/11) |
+| AM-11 | Medio-bajo: mejora la usabilidad del ranking y la identificación de CVs en revisión manual | Bajo (2–3 h) | Bajo: no bloquea funciones ni incumple metas actuales | **Baja:** mejora planificada después de la entrega |
 
 ## 13.4 Verificación de eficacia
 
@@ -60,6 +64,7 @@ La verificación es la **segunda medición oficial** (corridas 4–6, commit `33
 | AM-03 | Corrida local antes y después; luego la medición oficial | Años correctos: 70,6 % (y 50,0 % con el prompt ajustado) | 97,1 % en local; 91,2 %–94,1 % en la 2.ª medición oficial | **Sí** | EV-15, EV-06 |
 | AM-04 | Segundo escaneo base de ZAP y revisión de cabeceras con `curl` | 0 altas; 4 tipos medios, 2 bajos (9 tipos en total) | 0 altas; 3 tipos medios, 0 bajos (6 tipos en total) | **Sí** (la CSP queda en AM-05) | EV-09, EV-10 |
 | AM-08 | Segundo análisis de SonarQube Cloud y recálculo de las 6 corridas con el comparador corregido | 2 issues críticos | 0 bloqueantes y 0 críticos; M01 y M02 idénticos | **Sí** | EV-16 |
+| AM-10 | Verificación de `mailer_autoconfirm: true` en producción y registro de cuentas reales por los 4 integrantes (CP-027, CP-048 y guías) | Registro bloqueado por `over_email_send_rate_limit` con mensaje genérico | 11 cuentas creadas en producción sin error (10 activas + `paul.b` eliminada en CP-046) y mensajes específicos por código | **Sí** | Commit `b3fb6d7`; EV-17 a EV-21 |
 
 **Sin efectos secundarios.** Las mejoras no empeoraron otras métricas: el tiempo por CV pasó de un p95 de 4,7 s a 4,9 s (meta ≤ 15 s), la carga de 299 ms a 297 ms, y las pruebas E2E siguieron en 20 de 20 en los 4 perfiles (EV-12). Las 92 pruebas unitarias y 27 de integración siguen aprobadas, y SonarQube no encontró issues críticos después de las correcciones.
 
@@ -74,4 +79,4 @@ La verificación es la **segunda medición oficial** (corridas 4–6, commit `33
 | Errores residuales de la IA en nivel educativo y años (DEF-005, DEF-006) | Aceptado | El reclutador ve el PDF junto a los datos con la advertencia "Verifica estos datos contra el PDF". AM-07 a futuro |
 | Cambio de modelo de IA o de su versión | Controlado | El modelo está fijado (`gpt-4o-mini-2024-07-18`) y se registra en cada postulación; cambiarlo exige repetir las 3 corridas con el script de medición |
 | Pausa o límites de los planes gratuitos | En seguimiento | Monitor de UptimeRobot con alerta por correo hasta el 08/12/2026 (M14) |
-| Defectos que encuentre el equipo en los casos manuales | Por conocer | Se registran en E10 (DEF-008 en adelante) y, si corresponde, aquí (AM-10 en adelante) |
+| Defectos hallados por el equipo en casos manuales | Gestionado | DEF-008 cerrado con AM-10; DEF-009 y observaciones de usabilidad documentados en AM-11 |
